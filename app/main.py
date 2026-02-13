@@ -43,9 +43,29 @@ class ReadTool(Tool):
     def execute(self, **kwargs):
         return Path(kwargs["file_path"]).read_text()
 
+class WriteTool(Tool):
+    name = "Write"
+    description = "Write content to a file"
+    properties = {
+        "file_path": {
+            "type": "string",
+            "description": "The path of the file to write to",
+        },
+        "content": {
+            "type": "string",
+            "description": "The content to write to the file",
+        },
+    }
+    required_properties = ["file_path", "content"]
+
+    def execute(self, **kwargs):
+        Path(kwargs["file_path"]).write_text(kwargs["content"])
+        return Path(kwargs["file_path"]).read_text()
+
 
 TOOLS = {
     ReadTool.name: ReadTool(),
+    WriteTool.name: WriteTool(),
 }
 
 
